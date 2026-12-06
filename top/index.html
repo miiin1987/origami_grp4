@@ -1,3 +1,7 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ORIGAMI GRP トップ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="AIを学んで仕事や副業に活かしたい方へのマンツーマンAIコンサルティングと、企業向けのHP制作・AI動画・ライティング・業務自動化。実業を営むORIGAMI GRPが、あなたの「やりたい」をAIでカタチにします。">
@@ -5,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
 <style>
+html,body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
 /* 構成：和紙のような明るい玄関（共通）から「金＝個人AIコンサル」「青＝法人」の2つの扉へ案内する。背景は紙を折った面のような淡い陰影 */
 :root{
   --navy:#16213F; --ink:#0D0D11;
@@ -56,7 +62,7 @@ p{margin:0}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
 .logo svg{width:38px;height:38px;flex:none}
 .logo b{font-family:var(--f-latin);font-style:normal;font-weight:500;font-size:1.15rem;letter-spacing:.2em;display:block;line-height:1.1}
-.logo small{font-family:var(--f-mincho);font-size:.62rem;letter-spacing:.18em;color:var(--gold-dk);display:block;line-height:1.4}
+.logo small{font-family:var(--f-mincho);font-size:.7rem;letter-spacing:.18em;color:var(--gold-dk);display:block;line-height:1.4}
 .hd nav{display:none;gap:10px;align-items:center}
 .hd nav a{font-size:.84rem;text-decoration:none;padding:8px 16px;letter-spacing:.08em;white-space:nowrap;border-radius:6px}
 .nav-ind{font-family:var(--f-mincho);color:var(--ink);background:var(--gold);font-weight:700}
@@ -80,7 +86,7 @@ p{margin:0}
 
 /* つなぐ図：鶴が右上から飛来し、AI → 人 → 企業 を巡って線を結び、中心にとまる */
 .net{width:min(100%,440px);justify-self:center;height:auto;display:block;overflow:visible}
-@media (max-width:759px){.net{width:min(86%,360px);margin-top:4px}}
+@media (max-width:759px){.net{width:min(100%,420px);margin-top:4px}.net .cap{font-size:15px}.net .t-big{font-size:24px}.net .t-jp{font-size:22px}}
 .net .ln{fill:none;stroke-width:2.5;stroke-linecap:round}
 .net .ln-ind{stroke:var(--gold)}
 .net .ln-corp{stroke:var(--blue)}
@@ -129,7 +135,7 @@ p{margin:0}
 .door h2{font-size:clamp(1.25rem,4.4vw,1.55rem);line-height:1.5}
 .door .copy{font-size:.93rem;line-height:1.85}
 .door .tags{display:flex;flex-wrap:wrap;gap:6px;align-content:start}
-.door .tags span{font-size:.74rem;padding:3px 12px;letter-spacing:.06em;border-radius:4px}
+.door .tags span{font-size:.8rem;padding:3px 12px;letter-spacing:.06em;border-radius:4px}
 .door .go{align-self:end;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:0 22px;font-weight:700;font-size:1rem;letter-spacing:.1em;border-radius:6px;margin-top:4px}
 .door .go i{font-style:normal;font-size:1.2rem;transition:transform .25s}
 .door:hover .go i{transform:translateX(6px)}
@@ -174,7 +180,7 @@ p{margin:0}
 .wlist a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;text-decoration:none;font-size:.95rem;line-height:1.6;border:1px solid var(--card-line);border-radius:6px;background:var(--item-bg);transition:border-color .2s,transform .2s}
 .wlist a:hover{transform:translateX(4px)}
 .wlist a b{font-weight:500}
-.wlist a span{font-size:.75rem;white-space:nowrap;letter-spacing:.06em}
+.wlist a span{font-size:.8rem;white-space:nowrap;letter-spacing:.06em}
 .ind .wlist a{font-family:var(--f-mincho)}
 .ind .wlist a span{color:var(--gold-dk)}
 .ind .wlist a:hover{border-color:var(--gold)}
@@ -256,7 +262,7 @@ p{margin:0}
 @media (min-width:760px){.final-cta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .final-cta a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:76px;padding:12px 18px;text-decoration:none;font-weight:700;letter-spacing:.08em;border-radius:8px;box-shadow:var(--shadow);transition:transform .25s}
 .final-cta a:hover{transform:translateY(-3px)}
-.final-cta a small{font-weight:400;font-size:.75rem;letter-spacing:.1em;opacity:.85}
+.final-cta a small{font-weight:400;font-size:.8rem;letter-spacing:.1em;opacity:.85}
 .fc-ind{background:var(--gold);color:var(--ink);font-family:var(--f-mincho);font-size:1.05rem}
 .fc-corp{background:var(--blue);color:#fff;font-family:var(--f-mincho);font-size:1.05rem}
 .contact-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
@@ -277,7 +283,7 @@ p{margin:0}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:55;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--rule);
   padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 .sticky a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;text-decoration:none;font-weight:700;font-size:.9rem;letter-spacing:.06em;line-height:1.3;border-radius:6px}
-.sticky a small{font-size:.66rem;font-weight:400;opacity:.85}
+.sticky a small{font-size:.74rem;font-weight:400;opacity:.85}
 .sticky .s-ind{background:var(--gold);color:var(--ink);font-family:var(--f-mincho)}
 .sticky .s-corp{background:var(--blue);color:#fff;font-family:var(--f-mincho)}
 body{padding-bottom:84px}
@@ -420,7 +426,7 @@ body{padding-bottom:84px}
       </div>
 
       <div class="trust">
-        <span>飲食・スクール・不動産・エネルギーの4事業を自社運営</span>
+        <span>飲食・スクール・不動産・エネルギー・水の5事業を自社運営</span>
         <span>オンラインで全国対応</span>
         <span>無理な勧誘はいたしません</span>
       </div>
@@ -455,7 +461,7 @@ body{padding-bottom:84px}
             <li><a href="origami-corporate/index.html#service"><b>毎日の事務作業や手作業を減らしたい</b><span>法人向け →</span></a></li>
           </ul>
           <p class="what"><b>できること：</b>ホームページ制作、名刺・チラシなどの制作物、AIナレーション動画、ライティング、業務の自動化</p>
-          <a class="wcta" href="origami-corporate/index.html#contact">法人のご相談はこちら →</a>
+          <a class="wcta" href="origami-corporate/index.html">法人のご相談はこちら →</a>
         </div>
       </div>
     </div>
@@ -528,7 +534,7 @@ body{padding-bottom:84px}
       <p class="intro">個人の方・法人の方で、ご相談窓口が分かれています。</p>
       <div class="final-cta">
         <a class="fc-ind" href="site/reserve.html"><small>個人のお客様</small>AIコンサルの無料相談を予約する</a>
-        <a class="fc-corp" href="origami-corporate/index.html#contact"><small>法人のお客様</small>制作・業務改善を相談する</a>
+        <a class="fc-corp" href="origami-corporate/index.html"><small>法人のお客様</small>制作・業務改善を相談する</a>
       </div>
       <div class="contact-sub">
         <a class="tel" href="tel:07084588553">お電話 <b>070-8458-8553</b></a>
@@ -570,7 +576,7 @@ try{
 
 <nav class="sticky" aria-label="ご相談">
   <a class="s-ind" href="site/reserve.html"><small>個人の方</small>AI無料相談</a>
-  <a class="s-corp" href="origami-corporate/index.html#contact"><small>法人の方</small>法人のご相談</a>
+  <a class="s-corp" href="origami-corporate/index.html"><small>法人の方</small>法人のご相談</a>
 </nav>
 
 <script>
