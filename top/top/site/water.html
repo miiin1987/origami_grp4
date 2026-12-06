@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>プレミアムウォーター | ORIGAMI GRP</title>
+<meta name="description" content="ORIGAMI GRPはプレミアムウォーターの取扱代理店です。水道水を注ぐだけの浄水型ウォーターサーバー「Locca」シリーズ(Locca Smart・litta2・Slim-RⅡ)をご案内しています。">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<style>
+/* 構成:紺の見出し帯 → キー画像 → 紹介 → 3機種(特長とチラシ) → お問い合わせ。サイト本体・予約ページと同じ紺・ベージュ・金 */
+:root{
+  color-scheme:light;
+  --navy:#16213F; --navy-deep:#12172A; --ink:#0D0D11;
+  --gold:#C3A262; --gold-lt:#E4CF9C; --gold-dk:#8E6F33;
+  --paper:#EFE7DA; --card:#FFFFFF; --fg:#1E2233; --muted:#5C5A63; --rule:#E2D5BF;
+  --f-mincho:"Shippori Mincho B1","Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;
+  --f-serif:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;
+  --f-sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --f-latin:"Cormorant Garamond","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--fg);font-family:var(--f-serif);font-size:16px;line-height:1.9;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--navy-deep)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-mincho);font-weight:700;line-height:1.5;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.nw{display:inline-block}
+
+.hd{background:var(--navy-deep);color:#F3EEE4;position:sticky;top:env(safe-area-inset-top,0px);z-index:50}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1120px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:32px;height:auto}
+.logo b{font-family:var(--f-latin);font-weight:500;font-size:1.1rem;letter-spacing:.2em;display:block;line-height:1.1}
+.logo small{font-family:var(--f-mincho);font-size:.6rem;letter-spacing:.18em;color:var(--gold);display:block}
+.back{font-family:var(--f-mincho);font-size:.8rem;text-decoration:none;color:var(--gold-lt);display:inline-block;padding:12px 0}
+
+.head{background:var(--navy);color:#F3EEE4;padding-block:40px 92px;text-align:center}
+.head .eyebrow{font-family:var(--f-latin);font-style:italic;color:var(--gold-lt);font-size:1.05rem;letter-spacing:.06em}
+.head h1{font-size:clamp(1.45rem,5.4vw,2.2rem);margin-top:4px;letter-spacing:.04em}
+.head p{margin-top:12px;color:#C9C3B6;font-size:.95rem}
+
+/* 看板画像は見出し帯に半分重ねて、ページの顔にする */
+.key{margin:-64px auto 0;max-width:960px;padding-inline:16px}
+.key img{width:100%;border:1px solid rgba(195,162,98,.6);box-shadow:0 18px 40px rgba(18,23,42,.28)}
+
+.sec{padding-block:56px 8px}
+.sec h2{font-size:clamp(1.25rem,4.4vw,1.6rem);letter-spacing:.06em;display:flex;align-items:center;gap:14px}
+.sec h2::after{content:"";flex:1;height:1px;background:var(--rule)}
+.lead{margin-top:18px;max-width:40em}
+.menu{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.menu{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.menu li{background:var(--card);border-top:2px solid var(--gold);padding:14px 12px;text-align:center;font-family:var(--f-mincho);font-weight:700;font-size:.95rem}
+
+/* チラシ:縦長2枚。スマホは1列、PCは2列。押すと原寸で開く */
+.flyers{display:grid;gap:28px;margin-top:24px}
+@media (min-width:720px){.flyers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flyer{margin:0;display:grid;gap:12px}
+.flyer a{display:block;background:var(--card);padding:10px;box-shadow:0 12px 30px rgba(18,23,42,.16);transition:translate .4s ease,box-shadow .4s ease}
+.flyer a:hover{translate:0 -4px;box-shadow:0 18px 40px rgba(18,23,42,.24)}
+.flyer figcaption{font-family:var(--f-mincho);font-weight:700;text-align:center;font-size:.98rem}
+.flyer figcaption small{display:block;font-family:var(--f-sans);font-weight:400;font-size:.78rem;color:var(--muted)}
+
+.info{margin:24px 0 0;background:var(--card);border-top:2px solid var(--gold)}
+.info div{display:grid;grid-template-columns:6.5em 1fr;gap:12px;padding:16px 18px;border-bottom:1px solid var(--rule)}
+.info div:last-child{border-bottom:0}
+.info dt{font-family:var(--f-mincho);font-weight:700;color:var(--gold-dk)}
+.info dd{margin:0;min-width:0}
+.info small{display:block;font-family:var(--f-sans);font-size:.8rem;color:var(--muted)}
+
+.return{padding-block:48px 8px;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 32px;border-radius:2px;font-family:var(--f-mincho);font-weight:700;letter-spacing:.12em;text-decoration:none;background:linear-gradient(135deg,var(--gold-lt),var(--gold) 55%,var(--gold-dk));color:var(--ink)}
+.foot{padding-block:40px 48px;text-align:center;font-family:var(--f-sans);font-size:.78rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 機種ごとのブロック */
+.points{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+@media (min-width:640px){.points{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.points li{background:var(--card);border-left:3px solid var(--gold);padding:10px 14px;font-size:.95rem}
+.spec{margin-top:14px;font-family:var(--f-sans);font-size:.85rem;color:var(--muted)}
+.model-sub{display:block;font-family:var(--f-sans);font-weight:500;font-size:.85rem;color:var(--gold-dk);margin-top:2px;letter-spacing:.04em}
+.flyers.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (min-width:720px){.flyers.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.note{margin-top:18px;font-family:var(--f-sans);font-size:.8rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="ORIGAMI GRP トップへ">
+      <svg viewBox="0 0 200 140" aria-hidden="true">
+        <polygon points="100,92 20,18 78,70" fill="#E4CF9C"/><polygon points="100,92 78,70 60,96" fill="#C3A262"/>
+        <polygon points="100,92 182,10 124,70" fill="#C3A262"/><polygon points="100,92 124,70 146,98" fill="#8E6F33"/>
+        <polygon points="60,96 100,92 100,124" fill="#D3B677"/><polygon points="146,98 100,92 100,124" fill="#A98A4B"/>
+      </svg>
+      <span><b>ORIGAMI GRP</b><small>AIコンサルティング</small></span>
+    </a>
+    <a class="back" href="index.html#company">← 私たちについてに戻る</a>
+  </div>
+</header>
+
+<main>
+  <section class="head">
+    <div class="wrap">
+      <span class="eyebrow">Water</span>
+      <h1>プレミアムウォーター</h1>
+      <p><span class="nw">ORIGAMI GRPはプレミアムウォーターの</span><span class="nw">取扱代理店です。</span></p>
+    </div>
+  </section>
+
+  <div class="key">
+    <img src="images/biz-water.jpg" alt="浄水型ウォーターサーバー Locca Smart・litta2・Slim-RⅡ" width="1200" height="675">
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>浄水型ウォーターサーバーとは</h2>
+      <p class="lead">水道水を注ぐだけで、きれいでおいしいお水をいつでも使えるウォーターサーバーです。お水のボトルを買ったり、重いボトルを交換したりする必要がなく、設置の工事もいりません。ご家庭やオフィスの置き場所に合わせて、3つの機種からお選びいただけます。</p>
+      <ul class="menu" aria-label="3機種">
+        <li><a href="#locca" style="text-decoration:none">Locca Smart</a></li>
+        <li><a href="#litta2" style="text-decoration:none">litta2</a></li>
+        <li><a href="#slim" style="text-decoration:none">Slim-RⅡ</a></li>
+        <li>工事不要</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="locca">
+    <div class="wrap">
+      <h2><span>Locca Smart<small class="model-sub">スタンド型・大容量</small></span></h2>
+      <p class="lead">「自由に作ろう、自由に使おう。」好みの温度とモードで使い分けられる、スタンド型の浄水型サーバーです。</p>
+      <ul class="points">
+        <li>29種類の不純物を除去</li>
+        <li>カートリッジ交換は年1回</li>
+        <li>温度5種類・出水モード3種類</li>
+        <li>取り外せるタンクでお手入れ簡単</li>
+        <li>エコモードで電気代を節約</li>
+        <li>UV除菌・チャイルドロック付き</li>
+      </ul>
+      <p class="spec">カラー:ホワイト／ブラック　サイズ:高さ1200×幅260×奥行382mm</p>
+      <div class="flyers four">
+        <figure class="flyer">
+          <a href="images/water-locca-1.jpg" target="_blank" rel="noopener"><img src="images/water-locca-1.jpg" alt="Locca Smartのチラシ 1ページ目" width="1200" height="1732" loading="lazy"></a>
+          <figcaption>1ページ目<small>押すと大きく表示されます</small></figcaption>
+        </figure>
+        <figure class="flyer">
+          <a href="images/water-locca-2.jpg" target="_blank" rel="noopener"><img src="images/water-locca-2.jpg" alt="Locca Smartのチラシ 2ページ目" width="1200" height="1732" loading="lazy"></a>
+          <figcaption>2ページ目<small>押すと大きく表示されます</small></figcaption>
+        </figure>
+        <figure class="flyer">
+          <a href="images/water-locca-3.jpg" target="_blank" rel="noopener"><img src="images/water-locca-3.jpg" alt="Locca Smartのチラシ 3ページ目" width="1200" height="1732" loading="lazy"></a>
+          <figcaption>3ページ目<small>押すと大きく表示されます</small></figcaption>
+        </figure>
+        <figure class="flyer">
+          <a href="images/water-locca-4.jpg" target="_blank" rel="noopener"><img src="images/water-locca-4.jpg" alt="Locca Smartのチラシ 4ページ目" width="1200" height="1732" loading="lazy"></a>
+          <figcaption>4ページ目<small>押すと大きく表示されます</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="litta2">
+    <div class="wrap">
+      <h2><span>litta2<small class="model-sub">卓上型・コンパクト</small></span></h2>
+      <p class="lead">「くらし整う、あたらしいlitta。」置き場所を選ばない、キッチンにもなじむ卓上型です。</p>
+      <ul class="points">
+        <li>53種類の物質を除去</li>
+        <li>カートリッジは年1回、定期でお届け</li>
+        <li>工事不要</li>
+        <li>お水の購入不要</li>
+      </ul>
+      <p class="spec">サイズ:高さ500×幅230×奥行347mm／12.5kg　料金はチラシをご確認ください</p>
+      <div class="flyers">
+        <figure class="flyer">
+          <a href="images/water-litta2-1.jpg" target="_blank" rel="noopener"><img src="images/water-litta2-1.jpg" alt="litta2のチラシ 1ページ目" width="1200" height="1697" loading="lazy"></a>
+          <figcaption>1ページ目<small>押すと大きく表示されます</small></figcaption>
+        </figure>
+        <figure class="flyer">
+          <a href="images/water-litta2-2.jpg" target="_blank" rel="noopener"><img src="images/water-litta2-2.jpg" alt="litta2のチラシ 2ページ目" width="1200" height="1697" loading="lazy"></a>
+          <figcaption>2ページ目<small>押すと大きく表示されます</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="slim">
+    <div class="wrap">
+      <h2><span>Slim-RⅡ<small class="model-sub">スリム設計・省スペース</small></span></h2>
+      <p class="lead">「さらにスリムに。もっと便利に。」限られたスペースにも置きやすい、スリムな浄水型サーバーです。</p>
+      <ul class="points">
+        <li>29種類の不純物を除去</li>
+        <li>カートリッジ交換は9か月ごと</li>
+        <li>再加熱で約2分・90℃</li>
+        <li>エコモード・UV除菌・ALL LOCK</li>
+      </ul>
+      <p class="spec">サイズ:高さ1200×幅260×奥行382mm／20kg　料金はチラシをご確認ください</p>
+      <div class="flyers">
+        <figure class="flyer">
+          <a href="images/water-slim-1.jpg" target="_blank" rel="noopener"><img src="images/water-slim-1.jpg" alt="Slim-RⅡのチラシ 1ページ目" width="1200" height="1732" loading="lazy"></a>
+          <figcaption>1ページ目<small>押すと大きく表示されます</small></figcaption>
+        </figure>
+        <figure class="flyer">
+          <a href="images/water-slim-2.jpg" target="_blank" rel="noopener"><img src="images/water-slim-2.jpg" alt="Slim-RⅡのチラシ 2ページ目" width="1200" height="1732" loading="lazy"></a>
+          <figcaption>2ページ目<small>押すと大きく表示されます</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <h2>お問い合わせ</h2>
+      <dl class="info">
+        <div><dt>取扱</dt><dd>ORIGAMI GRP（プレミアムウォーター取扱代理店）</dd></div>
+        <div><dt>お電話</dt><dd><a href="tel:07084588553">070-8458-8553</a></dd></div>
+        <div><dt>メール</dt><dd><a href="mailto:nan457913@gmail.com">nan457913@gmail.com</a></dd></div>
+      </dl>
+      <p class="note">※料金・仕様は各チラシの内容にもとづきます。最新の内容はお問い合わせください。</p>
+    </div>
+  </section>
+
+  <div class="return wrap">
+    <a class="btn" href="index.html#company">ORIGAMI GRPのページに戻る</a>
+  </div>
+</main>
+
+<footer class="foot">© 2026 ORIGAMI GRP</footer>
+</body>
+</html>

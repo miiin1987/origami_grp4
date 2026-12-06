@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Standing Bar Nishiizu | ORIGAMI GRP</title>
+<meta name="description" content="ORIGAMI GRPが運営する、JR大船駅東口すぐの立ち飲みバー「Standing Bar Nishiizu Yeah! Yeah! Yeah!」。昼から楽しく飲めて、名古屋飯やランチもご用意しています。">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<style>
+/* 構成:紺の見出し帯 → 看板画像 → お店の紹介 → チラシ2枚 → 店舗情報。サイト本体・予約ページと同じ紺・ベージュ・金 */
+:root{
+  color-scheme:light;
+  --navy:#16213F; --navy-deep:#12172A; --ink:#0D0D11;
+  --gold:#C3A262; --gold-lt:#E4CF9C; --gold-dk:#8E6F33;
+  --paper:#EFE7DA; --card:#FFFFFF; --fg:#1E2233; --muted:#5C5A63; --rule:#E2D5BF;
+  --f-mincho:"Shippori Mincho B1","Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;
+  --f-serif:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;
+  --f-sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --f-latin:"Cormorant Garamond","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--fg);font-family:var(--f-serif);font-size:16px;line-height:1.9;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--navy-deep)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-mincho);font-weight:700;line-height:1.5;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.nw{display:inline-block}
+
+.hd{background:var(--navy-deep);color:#F3EEE4;position:sticky;top:env(safe-area-inset-top,0px);z-index:50}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1120px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:32px;height:auto}
+.logo b{font-family:var(--f-latin);font-weight:500;font-size:1.1rem;letter-spacing:.2em;display:block;line-height:1.1}
+.logo small{font-family:var(--f-mincho);font-size:.6rem;letter-spacing:.18em;color:var(--gold);display:block}
+.back{font-family:var(--f-mincho);font-size:.8rem;text-decoration:none;color:var(--gold-lt);display:inline-block;padding:12px 0}
+
+.head{background:var(--navy);color:#F3EEE4;padding-block:40px 92px;text-align:center}
+.head .eyebrow{font-family:var(--f-latin);font-style:italic;color:var(--gold-lt);font-size:1.05rem;letter-spacing:.06em}
+.head h1{font-size:clamp(1.45rem,5.4vw,2.2rem);margin-top:4px;letter-spacing:.04em}
+.head p{margin-top:12px;color:#C9C3B6;font-size:.95rem}
+
+/* 看板画像は見出し帯に半分重ねて、ページの顔にする */
+.key{margin:-64px auto 0;max-width:960px;padding-inline:16px}
+.key img{width:100%;border:1px solid rgba(195,162,98,.6);box-shadow:0 18px 40px rgba(18,23,42,.28)}
+
+.sec{padding-block:56px 8px}
+.sec h2{font-size:clamp(1.25rem,4.4vw,1.6rem);letter-spacing:.06em;display:flex;align-items:center;gap:14px}
+.sec h2::after{content:"";flex:1;height:1px;background:var(--rule)}
+.lead{margin-top:18px;max-width:40em}
+.menu{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.menu{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.menu li{background:var(--card);border-top:2px solid var(--gold);padding:14px 12px;text-align:center;font-family:var(--f-mincho);font-weight:700;font-size:.95rem}
+
+/* チラシ:縦長2枚。スマホは1列、PCは2列。押すと原寸で開く */
+.flyers{display:grid;gap:28px;margin-top:24px}
+@media (min-width:720px){.flyers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flyer{margin:0;display:grid;gap:12px}
+.flyer a{display:block;background:var(--card);padding:10px;box-shadow:0 12px 30px rgba(18,23,42,.16);transition:translate .4s ease,box-shadow .4s ease}
+.flyer a:hover{translate:0 -4px;box-shadow:0 18px 40px rgba(18,23,42,.24)}
+.flyer figcaption{font-family:var(--f-mincho);font-weight:700;text-align:center;font-size:.98rem}
+.flyer figcaption small{display:block;font-family:var(--f-sans);font-weight:400;font-size:.78rem;color:var(--muted)}
+
+.info{margin:24px 0 0;background:var(--card);border-top:2px solid var(--gold)}
+.info div{display:grid;grid-template-columns:6.5em 1fr;gap:12px;padding:16px 18px;border-bottom:1px solid var(--rule)}
+.info div:last-child{border-bottom:0}
+.info dt{font-family:var(--f-mincho);font-weight:700;color:var(--gold-dk)}
+.info dd{margin:0;min-width:0}
+.info small{display:block;font-family:var(--f-sans);font-size:.8rem;color:var(--muted)}
+
+.return{padding-block:48px 8px;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 32px;border-radius:2px;font-family:var(--f-mincho);font-weight:700;letter-spacing:.12em;text-decoration:none;background:linear-gradient(135deg,var(--gold-lt),var(--gold) 55%,var(--gold-dk));color:var(--ink)}
+.foot{padding-block:40px 48px;text-align:center;font-family:var(--f-sans);font-size:.78rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="ORIGAMI GRP トップへ">
+      <svg viewBox="0 0 200 140" aria-hidden="true">
+        <polygon points="100,92 20,18 78,70" fill="#E4CF9C"/><polygon points="100,92 78,70 60,96" fill="#C3A262"/>
+        <polygon points="100,92 182,10 124,70" fill="#C3A262"/><polygon points="100,92 124,70 146,98" fill="#8E6F33"/>
+        <polygon points="60,96 100,92 100,124" fill="#D3B677"/><polygon points="146,98 100,92 100,124" fill="#A98A4B"/>
+      </svg>
+      <span><b>ORIGAMI GRP</b><small>AIコンサルティング</small></span>
+    </a>
+    <a class="back" href="index.html#company">← 私たちについてに戻る</a>
+  </div>
+</header>
+
+<main>
+  <section class="head">
+    <div class="wrap">
+      <span class="eyebrow">Restaurant</span>
+      <h1><span class="nw">Standing Bar Nishiizu</span> <span class="nw">Yeah! Yeah! Yeah!</span></h1>
+      <p><span class="nw">JR大船駅東口すぐ。</span><span class="nw">昼から楽しく飲める立ち飲みバーです。</span></p>
+    </div>
+  </section>
+
+  <div class="key">
+    <img src="images/biz-nishiizu.jpg" alt="Standing Bar Nishiizu Yeah! Yeah! Yeah! の看板と店内" width="1200" height="675">
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>お店について</h2>
+      <p class="lead">ORIGAMI GRPが運営する立ち飲みバーです。お昼から気軽に一杯楽しめるほか、名古屋の味をそろえたランチメニューもご用意しています。お仕事帰りにも、昼飲みにも、お気軽にお立ち寄りください。</p>
+      <ul class="menu" aria-label="名古屋飯のメニュー">
+        <li>土手煮</li>
+        <li>あんかけパスタ</li>
+        <li>台湾ラーメン</li>
+        <li>味噌煮込みうどん</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>ご案内チラシ</h2>
+      <div class="flyers">
+        <figure class="flyer">
+          <a href="images/nishiizu-lunch.jpg" target="_blank" rel="noopener"><img src="images/nishiizu-lunch.jpg" alt="チラシ「昼飲み始めました!」名古屋飯とランチメニューのご案内" width="1024" height="1536" loading="lazy"></a>
+          <figcaption>昼飲み始めました！<small>名古屋飯・ランチメニューのご案内</small></figcaption>
+        </figure>
+        <figure class="flyer">
+          <a href="images/nishiizu-open.jpg" target="_blank" rel="noopener"><img src="images/nishiizu-open.jpg" alt="チラシ「GRAND OPENING 2026.11.01」オープンのご案内" width="1024" height="1536" loading="lazy"></a>
+          <figcaption>グランドオープンのご案内<small>このチラシ（招待状）をお持ちの方に特典があります</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>店舗情報</h2>
+      <dl class="info">
+        <div><dt>店名</dt><dd>Standing Bar Nishiizu Yeah! Yeah! Yeah!</dd></div>
+        <div><dt>住所</dt><dd>神奈川県鎌倉市大船1-19-20<br>赤坂ビル1FB号室</dd></div>
+        <div><dt>営業時間</dt><dd>11:00〜</dd></div>
+        <div><dt>アクセス</dt><dd>JR大船駅 東口より徒歩すぐ</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="return wrap">
+    <a class="btn" href="index.html#company">ORIGAMI GRPのページに戻る</a>
+  </div>
+</main>
+
+<footer class="foot">© 2026 ORIGAMI GRP</footer>
+</body>
+</html>
