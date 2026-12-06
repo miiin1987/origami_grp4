@@ -627,6 +627,14 @@ main > section > .wrap > *{position:relative;z-index:1}
 /* iPhoneで画像の上下が切れないように：画像の高さを画像そのものの比率で決める */
 .biz figure{flex-shrink:0;aspect-ratio:auto!important;height:auto!important}
 .biz figure img{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover}
+
+/* スマホ：お客様の声は流さずに、3枚を縦に並べて固定 */
+@media (max-width:859px){
+  .voice-marquee{margin-inline:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .voice-track{flex-direction:column;width:auto;padding:8px 0 10px;animation:none!important;transform:none!important}
+  #voices .voice{flex:0 0 auto;width:100%}
+  .voice-track > [aria-hidden="true"],.voice-ctrl{display:none!important}
+}
 </style>
 
 <!-- 折り鶴ロゴ(再利用シンボル) -->
