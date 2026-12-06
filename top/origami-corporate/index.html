@@ -124,6 +124,10 @@ a{color:#141A2E}a:hover{color:#1D3FD8}
 .biz-more::after{content:"";width:16px;height:1px;background:currentColor;transition:width .25s}
 .biz-more:hover{background:#16213F;color:#F3EEE4;border-color:#16213F}
 .biz-more:hover::after{width:22px}
+
+/* iPhoneで画像の上下が切れないように：画像の高さを画像そのものの比率で決める */
+.biz figure{flex-shrink:0;aspect-ratio:auto!important;height:auto!important}
+.biz figure img{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover}
 </style>
 
 </head>
